@@ -13,7 +13,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.pink),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.red),
         useMaterial3: true,
       ),
       debugShowCheckedModeBanner: false,
@@ -24,126 +24,140 @@ class MyApp extends StatelessWidget {
 
 class MyWidget extends StatelessWidget {
   const MyWidget({super.key});
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Color Layout',style: TextStyle(color: Colors.white)),
-        centerTitle: false,
-        backgroundColor: Colors.purpleAccent,
+        title: Text('My Profile',style: TextStyle(color: Colors.black )),
+        centerTitle: true,
+        backgroundColor: Colors.blueGrey,
       ),
-     body: Center(child: 
-      Stack(
-      children: [Container(
-          height: 300,
-          width: 120,
-          decoration: BoxDecoration(
-            shape: BoxShape.rectangle,
-            color: Colors.black, 
-            borderRadius :BorderRadius.circular(20)
-          ),),
-        
-        
-         Positioned(
-          top :20,
-         left: 20,
-          child:Container(height: 80,width: 80,decoration: BoxDecoration(shape: BoxShape.circle,color: Colors.red, 
-          ), 
-          ),
-          ),
+      backgroundColor: Colors.grey,
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Stack(
+            alignment: AlignmentDirectional.center,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    height: 400,
+                    width: 300,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.rectangle,
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                  ),
+                ],
+              ),
+//              
 
-        Positioned(
-         top: 110,
-         left: 20,
-          child:
-        Container(
-          height: 80,
-          width: 80,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: Colors.yellow,
+              Positioned(
+                top: 20,
+                left: 10,
+                right: 10,
+                child: Container(
+                  width: 150,
+                  height: 150,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    image: DecorationImage(
+                      image: AssetImage('assets/me2.png'),
+                      
+                    ),
+                  ),
+                ),
+              ),
+              
+            
+              Positioned(
+                top: 180,
+                child: Container(
+                  child: Text(
+                    'Wasu Sakulphuttachote',
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
+                top: 210,
+                child: Container(
+                  child: Text(
+                    '660710738',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
+                top: 240,
+                child: Container(
+                  child: Text(
+                    'เทคโนโลยีสารสนเทศ',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
+                top: 250,
+                child: Container(
+                  child: Center(
+                    child: Text(
+                      '\nชอบ เล่นเกม ดูหนัง ฟังเพลง\n ทำทุกอย่างยกเว้นอ่านหนังสือ ',
+                      style: TextStyle(fontSize: 16, color: Colors.black),
+                    ),
+                  ),
+                ),
+              ),
+              
+            ],
           ),
-        ),
-        ),
-         Positioned(
-        left: 20,
-         top: 200,
-
-          child:
-        Container(
-          height: 80,
-          width: 80,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: Colors.green,
-          ),
-        ),
-        ),
         ],
-        ),
       ),
     );
-  } 
-}
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-  final String title;
+    // @override
+    // Widget build(BuildContext context) {
+    //   List<String> listProduct = ['Apple', 'Samsung', 'Oppo', 'Vivo'];
+    //   return Scaffold(
+    //     appBar: AppBar(title: Text('listView')),
+    //     backgroundColor: Colors.white,
+    //     body: ListView.separated(
+    //       itemCount: listProduct.length,
+    //       itemBuilder: (context, index) {
+    //         return ListTile(
+    //           leading: Text('$index'),
+    //           title: Text('item ${listProduct[index]}'),
+    //           trailing: Image.asset('hysilens.png'
+    //           ,width: 50,height: 50,
+    //           ),
+    //         );
+    //       },
+    //       separatorBuilder: (context, index) {
+    //         return Container(
+    //           margin: EdgeInsets.symmetric(horizontal: 20),
+    //           height: 1,
+    //           width: double.infinity,
+    //           color: Colors.blueAccent,
+    //         );
+    //       },
+    //     ),
 
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      _counter++;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-
-        title: Text(widget.title),
-      ),
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
-        child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ],
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ), // This trailing comma makes auto-formatting nicer for build methods.
-    );
+    //   );
+    // }
   }
 }
